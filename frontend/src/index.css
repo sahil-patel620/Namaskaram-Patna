@@ -1,0 +1,145 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap');
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* 
+  Namaskaram Patna - Global Styles & Design System
+  
+  Yahan hum Tailwind CSS v4 ko initialize kar rahe hain aur Google Fonts (Playfair Display and Outfit) import kar rahe hain.
+  Humne isme Bihari aur South Indian cultural theme ke colors (Maroon, Gold, Terracotta, Cream) define kiye hain.
+*/
+
+@theme {
+  /* 
+    Traditional South Indian & Bihari Cultural Theme Colors:
+    - Maroon (Deep Red/Crimson): Represents history, heritage, and auspiciousness.
+    - Gold: Represents prosperity, temple ornaments, and Madhubani painting borders.
+    - Terracotta (Orange/Brown): Represents earthen clay pots (used in Champaran handi mutton).
+    - Cream (Off-White): Represents traditional South Indian mundu/veshti borders and banana leaf context.
+  */
+  --color-maroon-50: #fdf4f5;
+  --color-maroon-100: #fbe6e9;
+  --color-maroon-200: #f7ced3;
+  --color-maroon-300: #efabb4;
+  --color-maroon-400: #e37e8c;
+  --color-maroon-500: #801830;
+  --color-maroon-600: #6b1124;
+  --color-maroon-700: #580c1d;
+  --color-maroon-800: #420815;
+  --color-maroon-900: #33040e;
+
+  --color-gold-50: #fffdf5;
+  --color-gold-100: #fef8db;
+  --color-gold-200: #fdefb6;
+  --color-gold-300: #fce284;
+  --color-gold-400: #fad14b;
+  --color-gold-500: #e0b83e;
+  --color-gold-600: #d4af37;
+  --color-gold-700: #ba962c;
+  --color-gold-800: #93741d;
+  --color-gold-900: #6f5613;
+
+  --color-terracotta-50: #fff8f5;
+  --color-terracotta-100: #ffece3;
+  --color-terracotta-200: #ffd6c3;
+  --color-terracotta-300: #ffb594;
+  --color-terracotta-400: #ff8957;
+  --color-terracotta-500: #dc6823;
+  --color-terracotta-600: #c85a17;
+  --color-terracotta-700: #ab4911;
+  --color-terracotta-800: #85370d;
+  --color-terracotta-900: #60270a;
+
+  --color-cream-50: #fffcf7;
+  --color-cream-100: #faf6f0;
+  --color-cream-200: #f4edd9;
+  --color-cream-300: #ebe0be;
+  --color-cream-400: #decda0;
+
+  /* Font mappings */
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: "Outfit", sans-serif;
+}
+
+/* Custom CSS Variables for Dynamic Mode (Light / Dark Theme) */
+:root {
+  --background: #faf6f0; /* Warm Cream background */
+  --foreground: #1e1b18; /* Dark Charcoal text */
+  --border: #ebe0be;     /* Gold-tinted borders */
+}
+
+.dark {
+  --background: #14110f; /* Deep dark charcoal */
+  --foreground: #f4edd9; /* Light cream text */
+  --border: #332d25;     /* Bronze dark border */
+}
+
+/* Base reset applying theme fonts and dynamic backgrounds */
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: "Outfit", sans-serif;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  min-height: 100vh;
+  margin: 0;
+}
+
+/* Ensure form inputs, selects, textareas and their placeholders are highly visible in both light and dark themes */
+input, select, textarea {
+  color: #1e1b18 !important; /* Dark text for light mode */
+}
+
+.dark input, .dark select, .dark textarea {
+  color: #f4edd9 !important; /* Light text for dark mode */
+}
+
+input::placeholder, textarea::placeholder {
+  color: #7c7263 !important; /* Slate-tinted bronze/gray for high contrast in light mode */
+  opacity: 0.85 !important;
+}
+
+.dark input::placeholder, .dark textarea::placeholder {
+  color: #a89f90 !important; /* Soft gold-gray for readability in dark mode */
+  opacity: 0.65 !important;
+}
+
+/* Beautiful Custom Scrollbar matching Terracotta & Maroon colors */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+::-webkit-scrollbar-thumb {
+  background: #c85a17; /* Terracotta scroll thumb */
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #6b1124; /* Maroon color on hover */
+}
+
+/* Glassmorphism panel styling */
+.glass {
+  background: rgba(250, 246, 240, 0.75);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(212, 175, 55, 0.15);
+}
+
+.dark .glass {
+  background: rgba(20, 17, 15, 0.75);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(212, 175, 55, 0.05);
+}
+
+/* Traditional Madhubani Motif color divider strip */
+.madhubani-border {
+  background-image: repeating-linear-gradient(
+    45deg, 
+    #c85a17 0px, #c85a17 10px, 
+    #d4af37 10px, #d4af37 20px, 
+    #6b1124 20px, #6b1124 30px
+  );
+  height: 6px;
+  width: 100%;
+}

@@ -1,0 +1,58 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+
+spring:
+  profiles:
+    active: prod
+  application:
+    name: backend
+
+---
+# Development Profile (H2 In-Memory)
+spring:
+  config:
+    activate:
+      on-profile: dev
+  datasource:
+    url: jdbc:h2:mem:namaskarampatnadb;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: password
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+      settings:
+        web-allow-others: false
+  jpa:
+    database-platform: org.hibernate.dialect.H2Dialect
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: true
+
+jwt:
+  secret: a2V5LXNhbXBsZS1zZWNyZXQtc2lnbmluZy1rZXktbmFtYXNrYXJhbS1wYXRuYS1mdXNpb24tYXBwLTIwMjY= # base64 key
+  expiration: 86400000 # 24 hours in ms
+
+---
+# Production Profile (PostgreSQL)
+spring:
+  config:
+    activate:
+      on-profile: prod
+  datasource:
+    url: jdbc:postgresql://localhost:5432/postgres
+    driver-class-name: org.postgresql.Driver
+    username: postgres
+    password: Sahil9090
+  jpa:
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+
+jwt:
+  secret: a2V5LXNhbXBsZS1zZWNyZXQtc2lnbmluZy1rZXktbmFtYXNrYXJhbS1wYXRuYS1mdXNpb24tYXBwLTIwMjY=
+  expiration: 86400000
