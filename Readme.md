@@ -36,7 +36,7 @@ The website is fully optimized for:
 
 ## 🚀 Future Enhancements
 
-- Online food ordering
+- Online food ordering.
 - Payment gateway integration
 - Admin dashboard
 - Customer authentication
